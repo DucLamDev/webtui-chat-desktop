@@ -1,0 +1,6 @@
+/.secrets/
+/node_modules/
+/web-dist/
+src-tauri/.generated/
+src-tauri/gen/
+src-tauri/target/
