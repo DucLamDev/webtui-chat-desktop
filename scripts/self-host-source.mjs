@@ -8,6 +8,7 @@ export const desktopRoot = resolve(scriptDir, "..");
 export function resolveSelfHostRoot() {
   const candidates = [
     process.env.WEBTUI_SELF_HOST_DIR,
+    resolve(desktopRoot, "../webtui-chat-self-host"),
     resolve(desktopRoot, "../.."),
     resolve(desktopRoot, "../../webtui-chat-self-host")
   ].filter(Boolean);

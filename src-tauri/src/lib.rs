@@ -8,30 +8,49 @@ use tauri::{
 const SECURE_STORE_SERVICE: &str = "com.vpsttt.webtui.chat";
 
 #[tauri::command]
-fn secure_store_get(key: String) -> Result<Option<String>, String> {
-    let entry = secure_entry(&key)?;
-    match entry.get_password() {
-        Ok(value) => Ok(Some(value)),
-        Err(KeyringError::NoEntry) => Ok(None),
-        Err(error) => Err(format!("secure store get failed: {error}")),
-    }
+async fn secure_store_get(key: String) -> Result<Option<String>, String> {
+    run_keyring(move || {
+        let entry = secure_entry(&key)?;
+        match entry.get_password() {
+            Ok(value) => Ok(Some(value)),
+            Err(KeyringError::NoEntry) => Ok(None),
+            Err(error) => Err(format!("secure store get failed: {error}")),
+        }
+    })
+    .await
 }
 
 #[tauri::command]
-fn secure_store_set(key: String, value: String) -> Result<(), String> {
-    let entry = secure_entry(&key)?;
-    entry
-        .set_password(&value)
-        .map_err(|error| format!("secure store set failed: {error}"))
+async fn secure_store_set(key: String, value: String) -> Result<(), String> {
+    run_keyring(move || {
+        let entry = secure_entry(&key)?;
+        entry
+            .set_password(&value)
+            .map_err(|error| format!("secure store set failed: {error}"))
+    })
+    .await
 }
 
 #[tauri::command]
-fn secure_store_remove(key: String) -> Result<(), String> {
-    let entry = secure_entry(&key)?;
-    match entry.delete_credential() {
-        Ok(()) | Err(KeyringError::NoEntry) => Ok(()),
-        Err(error) => Err(format!("secure store remove failed: {error}")),
-    }
+async fn secure_store_remove(key: String) -> Result<(), String> {
+    run_keyring(move || {
+        let entry = secure_entry(&key)?;
+        match entry.delete_credential() {
+            Ok(()) | Err(KeyringError::NoEntry) => Ok(()),
+            Err(error) => Err(format!("secure store remove failed: {error}")),
+        }
+    })
+    .await
+}
+
+async fn run_keyring<T, F>(operation: F) -> Result<T, String>
+where
+    T: Send + 'static,
+    F: FnOnce() -> Result<T, String> + Send + 'static,
+{
+    tauri::async_runtime::spawn_blocking(operation)
+        .await
+        .map_err(|error| format!("secure store worker failed: {error}"))?
 }
 
 fn secure_entry(key: &str) -> Result<Entry, String> {

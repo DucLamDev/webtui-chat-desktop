@@ -19,8 +19,8 @@ tái sử dụng qua API thật.
 | Workspace list/switch | Xong P0 | `useWorkspaceContext` resolve workspace theo id/slug và scope query cache theo workspace. |
 | RBAC permission | Xong P0 | Permission load qua `api.rbac.myPermissions(workspaceId)` và UI gate bằng permission set. |
 | Hồ sơ/avatar/phone/theme | Xong P0 | Profile form, avatar URL/upload và theme hiện có dùng API/theme provider thật. |
-| Google OAuth desktop redirect | Chuẩn bị P1 | Credential flow hiện có vẫn hoạt động qua Google client id; deep-link protocol callback đầy đủ sẽ đi cùng D7 notification/deep-link workstream. |
-| Lock screen khi resume | Deferred P1 | Chưa bật policy idle/resume; giữ trong backlog hardening sau secure storage. |
+| OIDC desktop redirect | Xong P1 | Provider mở trong browser ngoài; callback `webtui://oidc/callback` chỉ mang one-time code và được ràng buộc đúng server. |
+| Lock screen khi resume | Xong P1 | PIN PBKDF2 lưu trong OS keychain; app tự khóa sau thời gian ở nền, có cooldown chống thử PIN liên tục. |
 
 ## Bàn giao D4
 

@@ -1,0 +1,58 @@
+name: Signed desktop release
+
+on:
+  push:
+    tags: ["desktop-v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: webtui-chat-desktop
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/webtui-chat-self-host
+          path: webtui-chat-self-host
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            webtui-chat-desktop/package-lock.json
+            webtui-chat-self-host/frontend/package-lock.json
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Linux system dependencies
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+      - run: npm ci
+        working-directory: webtui-chat-self-host/frontend
+      - run: npm ci
+        working-directory: webtui-chat-desktop
+      - name: Build signed updater artifacts
+        working-directory: webtui-chat-desktop
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          WEBTUI_TAURI_UPDATER_PUBKEY: ${{ secrets.WEBTUI_TAURI_UPDATER_PUBKEY }}
+          WEBTUI_DESKTOP_VERSION: ${{ github.ref_name }}
+          WEBTUI_UPDATER_ENDPOINT: https://download.vpsttt.com/desktop/releases/stable/{{target}}/{{arch}}/{{current_version}}
+        shell: bash
+        run: |
+          export WEBTUI_DESKTOP_VERSION="${WEBTUI_DESKTOP_VERSION#desktop-v}"
+          npm run build:release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ runner.os }}-${{ github.ref_name }}
+          path: |
+            webtui-chat-desktop/src-tauri/target/release/bundle/**
+            webtui-chat-desktop/src-tauri/target/*/release/bundle/**
+          if-no-files-found: error

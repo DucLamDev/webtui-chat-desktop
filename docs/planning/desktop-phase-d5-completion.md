@@ -14,7 +14,7 @@ Phase D5 hoàn thiện lớp message và realtime cho desktop static bundle. Tr�
 | D2 Tauri foundation | Xong code | Static export, CSP/capabilities tối thiểu, identity, opener/link policy và scripts desktop đã có. Native build vẫn cần Rust/Cargo/MSVC trên máy chạy. |
 | D3 auth/session | Xong P0 | Refresh token dùng secure storage Tauri command; access token memory-only trong desktop; app restart tự refresh session khi đã hydrate refresh token. |
 | D4 shell/channel/route | Xong P0 | Desktop query route, conversation/channel list, scoped detail panel, unread/favorite/search, join/request/private channel và shortcut nền đã hoạt động trên web bundle desktop. |
-| D3/D4 P1 | Deferred | Google deep-link callback desktop và lock screen khi resume vẫn để backlog hardening vì chưa có policy/provider native đầy đủ. |
+| D3/D4 P1 | Xong | OIDC mở browser ngoài và hoàn tất bằng one-time code qua deep-link; app-lock PIN PBKDF2 lưu trong OS keychain và khóa lại sau resume. |
 
 ## Bàn giao D5
 

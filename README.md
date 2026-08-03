@@ -1,4 +1,4 @@
-# WebTui Chat Desktop
+# WebTUI Chat Desktop
 
 Tauri host for the WebTui Chat desktop application.
 
@@ -6,23 +6,21 @@ This app does not contain a second React UI. Development loads the Next.js web
 app from the public self-host repository; production copies its static export
 into the ignored `web-dist/` directory.
 
-## Commands
+## Quick start
 
-Install the self-host web and desktop dependencies:
+Keep the desktop and self-host repositories next to each other. The desktop
+shell reuses the production web UI instead of maintaining a second React app:
 
 ```bash
-cd frontend
+cd webtui-chat-self-host/frontend
 npm ci
-cd ../clients/desktop
+cd ../../webtui-chat-desktop
 npm ci
 npm run dev
-npm run build
-npm run build:release
-npm run write-updater-manifest
 ```
 
-In a separate clients repository, set `WEBTUI_SELF_HOST_DIR` to the checkout of
-`webtui-chat-self-host`.
+If the repositories are not siblings, set `WEBTUI_SELF_HOST_DIR` to the
+absolute path of `webtui-chat-self-host` before running a command.
 
 The Tauri CLI must be available in the environment. The Rust host is intentionally
 thin: native capabilities live behind `@webtui/chat-core` platform contracts so
@@ -41,23 +39,36 @@ Prerequisites:
 Development mode starts the self-host Next.js web app and opens the Tauri shell:
 
 ```bash
-cd clients/desktop
+cd webtui-chat-desktop
 npm run dev
 ```
 
 Web-only static export for the desktop bundle:
 
 ```bash
-cd clients/desktop
+cd webtui-chat-desktop
 npm run prepare:web
 ```
 
 Native desktop bundle:
 
 ```bash
-cd clients/desktop
+cd webtui-chat-desktop
 npm run build
 ```
+
+Release/security gates:
+
+```bash
+npm audit --audit-level=high
+cargo test --locked --manifest-path src-tauri/Cargo.toml
+cargo audit --file src-tauri/Cargo.lock
+```
+
+`cargo audit` hiện còn informational warnings từ GTK3/glib transitively used by
+Tauri trên Linux; không có advisory được phân loại vulnerability. Theo dõi và
+nâng khi Tauri/WebKitGTK chuyển khỏi dependency này, đồng thời ưu tiên kiểm thử
+Windows/macOS nếu chưa phát hành Linux.
 
 If the build fails with `cargo metadata ... program not found`, install Rust from
 `rustup` and reopen the terminal so `cargo --version` works.
@@ -76,9 +87,9 @@ system webview prompts for camera/microphone access.
 - macOS permission descriptions live in `src-tauri/Info.plist`.
 - Production call pages must run over HTTPS/WSS so browsers and webviews allow
   `getUserMedia`.
-- The current peer connection uses a public STUN server. Add a TURN server
-  before production rollout for users behind strict NAT, VPN, or corporate
-  firewalls.
+- ICE/STUN/TURN settings come from instance discovery. The bundled self-host
+  stack includes coturn; validate TCP/TLS fallback from a restricted network
+  before a production rollout.
 
 ## Release Packaging
 
@@ -137,7 +148,7 @@ host, then point the backend and web UI at that URL.
 1. Build on each target OS with release signing enabled:
 
 ```bash
-cd clients/desktop
+cd webtui-chat-desktop
 WEBTUI_RELEASE_CHANNEL=stable \
 WEBTUI_TAURI_UPDATER_PUBKEY=... \
 TAURI_SIGNING_PRIVATE_KEY=... \

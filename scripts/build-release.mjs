@@ -22,7 +22,7 @@ if (!signingPrivateKey) {
 const bundles = parseCsv(process.env.WEBTUI_TAURI_BUNDLES) ?? defaultBundlesForPlatform(process.platform);
 const updaterEndpoint =
   process.env.WEBTUI_UPDATER_ENDPOINT ??
-  `https://chat.vpsttt.com/desktop/releases/${channel}/{{target}}/{{arch}}/{{current_version}}`;
+  `https://download.vpsttt.com/desktop/releases/${channel}/{{target}}/{{arch}}/{{current_version}}`;
 
 mkdirSync(generatedDir, { recursive: true });
 writeFileSync(
@@ -71,6 +71,8 @@ const env = {
   ...process.env,
   NEXT_PUBLIC_APP_VERSION: process.env.NEXT_PUBLIC_APP_VERSION ?? process.env.WEBTUI_DESKTOP_VERSION ?? desktopPackage.version,
   NEXT_PUBLIC_RELEASE_CHANNEL: channel,
+  NEXT_PUBLIC_DESKTOP_DOWNLOAD_URL:
+    process.env.NEXT_PUBLIC_DESKTOP_DOWNLOAD_URL ?? "https://download.vpsttt.com/download/",
   TAURI_BUILD: "1"
 };
 

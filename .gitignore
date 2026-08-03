@@ -1,5 +1,6 @@
 /.secrets/
 /node_modules/
+/.npm-cache/
 /web-dist/
 src-tauri/.generated/
 src-tauri/gen/
