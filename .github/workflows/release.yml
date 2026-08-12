@@ -44,7 +44,7 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
           WEBTUI_TAURI_UPDATER_PUBKEY: ${{ secrets.WEBTUI_TAURI_UPDATER_PUBKEY }}
           WEBTUI_DESKTOP_VERSION: ${{ github.ref_name }}
-          WEBTUI_UPDATER_ENDPOINT: https://download.vpsttt.com/desktop/releases/stable/{{target}}/{{arch}}/{{current_version}}
+          WEBTUI_UPDATER_ENDPOINT: https://download.webtui.vn/desktop/releases/stable/{{target}}/{{arch}}/{{current_version}}
         shell: bash
         run: |
           export WEBTUI_DESKTOP_VERSION="${WEBTUI_DESKTOP_VERSION#desktop-v}"

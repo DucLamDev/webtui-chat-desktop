@@ -166,16 +166,16 @@ npm run build:release
 3. Upload the public installers to the download host, for example:
 
 ```text
-https://download.vpsttt.com/desktop/stable/windows/WebTui-Chat-0.2.0-setup.exe
-https://download.vpsttt.com/desktop/stable/macos/WebTui-Chat-0.2.0.dmg
-https://download.vpsttt.com/desktop/stable/linux/WebTui-Chat-0.2.0.AppImage
+https://download.webtui.vn/desktop/stable/windows/WebTui-Chat-0.2.0-setup.exe
+https://download.webtui.vn/desktop/stable/macos/WebTui-Chat-0.2.0.dmg
+https://download.webtui.vn/desktop/stable/linux/WebTui-Chat-0.2.0.AppImage
 ```
 
 4. Configure the production backend so existing clients can show an update
 button:
 
 ```bash
-DESKTOP_UPDATE_URL=https://download.vpsttt.com/desktop/stable
+DESKTOP_UPDATE_URL=https://download.webtui.vn/desktop/stable
 DESKTOP_MIN_VERSION=0.1.0
 DESKTOP_RECOMMENDED_VERSION=0.2.0
 ```
@@ -194,7 +194,7 @@ pages or support tooling. The backend serves
   "files": [
     {
       "name": "WebTui Chat 0.2.0 Windows",
-      "url": "https://download.vpsttt.com/desktop/stable/windows/WebTui-Chat-0.2.0-setup.exe",
+      "url": "https://download.webtui.vn/desktop/stable/windows/WebTui-Chat-0.2.0-setup.exe",
       "byte_size": 123456789,
       "checksum_sha256": "..."
     }
@@ -211,7 +211,7 @@ WEBTUI_RELEASE_CHANNEL=stable \
 WEBTUI_TAURI_TARGET=windows-x86_64 \
 WEBTUI_TAURI_ARCH=x86_64 \
 WEBTUI_DESKTOP_VERSION=0.2.0 \
-WEBTUI_RELEASE_ARTIFACT_URL=https://download.vpsttt.com/desktop/stable/windows/WebTui-Chat-0.2.0-updater.zip \
+WEBTUI_RELEASE_ARTIFACT_URL=https://download.webtui.vn/desktop/stable/windows/WebTui-Chat-0.2.0-updater.zip \
 WEBTUI_RELEASE_SIGNATURE=... \
 npm run write-updater-manifest
 ```
